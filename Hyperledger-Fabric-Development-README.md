@@ -8,7 +8,7 @@
     - `./network.sh down`
 	
 - Fully bring up the test network (https://hyperledger-fabric.readthedocs.io/en/release-2.2/write_first_app.html)
-	./network.sh up createChannel -c mychannel -ca
+    - `./network.sh up createChannel -c mychannel -ca`
 
 ## Develop and Test your Chaincode in Node.js
 - First test your ability to deploy chaincode. Supported chaincodes for deployCC are basic, events, ledger, private, sbe, and secured. These are just samples, but this greatly simplifies the deployment process. In ~/fabric-samples/test-network/ 
