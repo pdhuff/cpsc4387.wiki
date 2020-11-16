@@ -39,8 +39,9 @@ git remote add origin https://github.com/<github-user>/<your project></pre></cod
 
 ## Developing and testing the application
 - Perform the same git procedures as the chaincode section above to pull code into your application-javascript directory, then cd to application-javascript
-- Run `npm install` if there are changes to the packages
+- Run `npm install` or `npm update` if there are changes to the packages
 - Make sure the test network is running from the chaincode steps above
+- From the `application-javascript` directory, delete the wallet directory, and rerun `node enrollAdmin.js`, `node registerUser.js` or whatever init script you are using.
 - Now, run `node app.js` (or some other command)
 
 ## Blockchain Explorer
