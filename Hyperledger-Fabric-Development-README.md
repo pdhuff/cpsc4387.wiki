@@ -15,8 +15,8 @@
     - ./network.sh deployCC -ccn basic -ccl javascript
 - Add your own application in your home directory and then edit fabric-samples/test-network/scripts/deployCC.sh. Add the following at line 60 (approximately):
 <pre><code>elif [ "$CC_NAME" = "<YOUR CHAINCODE NAME>" ]; then
-    println $'\e[0;32m'<YOUR CHAINCODE DIRECTORY>$'\e[0m' chaincode
-    CC_SRC_PATH="../../<YOUR CHAINCODE DIRECTORY>"</code></pre>
+    println $'\e[0;32m'YOURCHAINCODE$'\e[0m' chaincode
+    CC_SRC_PATH="../../YOURCHAINCODE_DIR"</code></pre>
 - If you are working in WebStorm, use git to transfer your local code edits to your server. Create the project on GitHub.
 <pre><code>git init
 git add .
