@@ -64,5 +64,5 @@ wget https://raw.githubusercontent.com/hyperledger/blockchain-explorer/master/do
 - Run `docker-compose up -d`
 - Navigate to http://locahost:8080
 - Use exploreradmin and exploreradminpw to login
-- Run `docker-compose down` when finished
+- Run `docker-compose down -v` when finished. Make sure to include the `-v` so the next time you bring up the server it pulls the correct data.
 - Now, you can revert to running as your own user account by running the following from the Windows command line: `ubuntu config --default-user user_name`
