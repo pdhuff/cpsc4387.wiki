@@ -46,15 +46,23 @@ git remote add origin https://github.com/<github-user>/<your project></pre></cod
 
 ## Blockchain Explorer
 https://github.com/hyperledger/blockchain-explorer (see the README instructions for bringing up the docker containers)
-- Make a directory `fabric-blockchain-explorer` in your home directory and follow the directions in the README for docker.
+- Make a directory `fabric-blockchain-explorer` in your home directory and follow the directions in the README, which include copying the following files over from the public repo:
+<pre><code>
+wget https://raw.githubusercontent.com/hyperledger/blockchain-explorer/master/examples/net1/config.json
+wget https://raw.githubusercontent.com/hyperledger/blockchain-explorer/master/examples/net1/connection-profile/first-network.json -P connection-profile
+wget https://raw.githubusercontent.com/hyperledger/blockchain-explorer/master/docker-compose.yaml
+</code></pre>
 - If using Windows and Ubuntu, open a Windows command prompt and type `ubuntu config --default-user root` to run the next shell as root
 - Make sure the hyperledger fabric test network is up, and then copy the organizations folder to the blockchain explorer
     - If the folder already exists, `rm -rf organizations/`
     - `cp -rf ../fabric-samples/test-network/organizations/ .`
-    - You need the root permissions to copy over the secret keys of the running blockchain network. Now, you can revert by running the following from the command line: `ubuntu config --default-user user_name`
-- Edit `docker-compose.yaml` to rename the test-network to just `test`
-- Modify `connection-profile/first-network.json` as directed in the README instructions. The private key will be a 256 bit hash of your key in the directory you just copied over. And the public certificate is simply `cert.pem`
+    - You need the root permissions to copy over the secret keys of the running blockchain network. 
+- No changes should be needed in `docker-compose.yaml`
+- Modify `connection-profile/first-network.json` as directed in the README instructions. Do a directory listing for the directory you just copied over: `organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/keystore/`. The name of the private key will be a 256 bit hash with a "_sk" suffix. Copy over this private key name. Edit the first-network.json file as follows:
+    - On line 41, paste in the secret key name to the path /tmp/crypto/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/keystore/$PRIVATE_KEY_YOU_JUST_COPIED
+    - On line 45, replace Admin@org1.example.com-cert.pem with cert.pem. The path should look like: /tmp/crypto/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/signcerts/cert.pem
 - Run `docker-compose up -d`
 - Navigate to http://locahost:8080
 - Use exploreradmin and exploreradminpw to login
 - Run `docker-compose down` when finished
+- Now, you can revert to running as your own user account by running the following from the Windows command line: `ubuntu config --default-user user_name`
